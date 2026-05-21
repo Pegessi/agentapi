@@ -403,6 +403,18 @@ func (s *Server) registerRoutes() {
 		o.Description = "Upload files to the specified upload path."
 	})
 
+	huma.Get(s.api, "/v1/models", s.getOpenAIModels, func(o *huma.Operation) {
+		o.OperationID = "openai-list-models"
+		o.Summary = "List OpenAI-compatible models"
+		o.Description = "Returns an OpenAI-compatible model list containing the currently running AgentAPI agent."
+	})
+
+	huma.Post(s.api, "/v1/chat/completions", s.createOpenAIChatCompletion, func(o *huma.Operation) {
+		o.OperationID = "openai-create-chat-completion"
+		o.Summary = "Create OpenAI-compatible chat completion"
+		o.Description = "Accepts a subset of OpenAI chat completion requests, sends the prompt to the running agent, waits for the agent to finish, and returns an OpenAI-shaped non-streaming response."
+	})
+
 	// GET /events endpoint
 	sse.Register(s.api, huma.Operation{
 		OperationID: "subscribeEvents",

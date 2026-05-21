@@ -79,12 +79,33 @@ An OpenAPI schema is available in [openapi.json](openapi.json).
 
 By default, the server runs on port 3284. Additionally, the server exposes the same OpenAPI schema at http://localhost:3284/openapi.json and the available endpoints in a documentation UI at http://localhost:3284/docs.
 
-There are 4 endpoints:
+Core endpoints include:
 
 - GET `/messages` - returns a list of all messages in the conversation with the agent
 - POST `/message` - sends a message to the agent. When a 200 response is returned, AgentAPI has detected that the agent started processing the message
 - GET `/status` - returns the current status of the agent, either "stable" or "running"
 - GET `/events` - an SSE stream of events from the agent: message and status updates
+
+AgentAPI also exposes a small OpenAI-compatible API surface for clients that expect `/v1` routes:
+
+- GET `/v1/models` - returns the currently running agent as an OpenAI-style model
+- POST `/v1/chat/completions` - accepts a non-streaming OpenAI chat completion request, sends it to the current agent, waits for the agent to finish, and returns an OpenAI-shaped response
+
+Example:
+
+```bash
+curl -sS http://localhost:3284/v1/chat/completions \
+  -H "Authorization: Bearer local-agentapi" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "codex",
+    "messages": [
+      {"role": "user", "content": "Hello, reply in one sentence."}
+    ]
+  }'
+```
+
+OpenAI-compatible chat completions are backed by the same stateful agent terminal session as the rest of AgentAPI. Streaming chat completions and advanced OpenAI features such as tool calls, response schemas, logprobs, embeddings, and multimodal content are not yet supported by this compatibility endpoint.
 
 #### Allowed hosts
 

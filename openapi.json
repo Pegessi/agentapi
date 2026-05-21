@@ -258,6 +258,243 @@
         ],
         "type": "object"
       },
+      "OpenAIChatCompletionChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "finish_reason": {
+            "description": "Reason the completion finished.",
+            "type": "string"
+          },
+          "index": {
+            "description": "Choice index.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "message": {
+            "$ref": "#/components/schemas/OpenAIChatCompletionMessage",
+            "description": "Assistant message."
+          }
+        },
+        "required": [
+          "finish_reason",
+          "index",
+          "message"
+        ],
+        "type": "object"
+      },
+      "OpenAIChatCompletionMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "description": "Assistant response content.",
+            "type": "string"
+          },
+          "role": {
+            "description": "Message role, always 'assistant'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "role"
+        ],
+        "type": "object"
+      },
+      "OpenAIChatCompletionRequestBody": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "example": "https://example.com/schemas/OpenAIChatCompletionRequestBody.json",
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "max_tokens": {
+            "description": "Accepted for OpenAI client compatibility and ignored.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "messages": {
+            "description": "Conversation messages to send to the agent.",
+            "items": {
+              "$ref": "#/components/schemas/OpenAIChatMessage"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "model": {
+            "description": "Requested model name. AgentAPI routes the request to the currently running agent.",
+            "type": "string"
+          },
+          "stream": {
+            "description": "Whether to stream the response. Streaming is not yet supported by this compatibility endpoint.",
+            "type": "boolean"
+          },
+          "temperature": {
+            "description": "Accepted for OpenAI client compatibility and ignored.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "messages",
+          "model"
+        ],
+        "type": "object"
+      },
+      "OpenAIChatCompletionResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "example": "https://example.com/schemas/OpenAIChatCompletionResponseBody.json",
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "choices": {
+            "description": "Completion choices.",
+            "items": {
+              "$ref": "#/components/schemas/OpenAIChatCompletionChoice"
+            },
+            "type": "array"
+          },
+          "created": {
+            "description": "Unix timestamp when the response was created.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Completion identifier.",
+            "type": "string"
+          },
+          "model": {
+            "description": "Model requested by the caller, or the running agent type if omitted.",
+            "type": "string"
+          },
+          "object": {
+            "description": "Object type, always 'chat.completion'.",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/OpenAIUsage",
+            "description": "Token usage placeholder."
+          }
+        },
+        "required": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "usage"
+        ],
+        "type": "object"
+      },
+      "OpenAIChatMessage": {
+        "additionalProperties": true,
+        "properties": {
+          "content": {
+            "description": "Message content. String content and arrays of text content parts are supported."
+          },
+          "name": {
+            "description": "Optional participant name.",
+            "type": "string"
+          },
+          "role": {
+            "description": "Message role, such as system, developer, user, assistant, or tool.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "type": "object"
+      },
+      "OpenAIModel": {
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "description": "Unix timestamp when this model entry was created.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Model identifier.",
+            "type": "string"
+          },
+          "object": {
+            "description": "Object type, always 'model'.",
+            "type": "string"
+          },
+          "owned_by": {
+            "description": "Owner of the model entry.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "created",
+          "id",
+          "object",
+          "owned_by"
+        ],
+        "type": "object"
+      },
+      "OpenAIModelsResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "example": "https://example.com/schemas/OpenAIModelsResponseBody.json",
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "description": "Available models.",
+            "items": {
+              "$ref": "#/components/schemas/OpenAIModel"
+            },
+            "type": "array"
+          },
+          "object": {
+            "description": "Object type, always 'list'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "object"
+        ],
+        "type": "object"
+      },
+      "OpenAIUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "completion_tokens": {
+            "description": "Completion token count. AgentAPI does not currently receive token counts from CLI agents, so this is 0.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "prompt_tokens": {
+            "description": "Prompt token count. AgentAPI does not currently receive token counts from CLI agents, so this is 0.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "total_tokens": {
+            "description": "Total token count. AgentAPI does not currently receive token counts from CLI agents, so this is 0.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "completion_tokens",
+          "prompt_tokens",
+          "total_tokens"
+        ],
+        "type": "object"
+      },
       "ScreenUpdateBody": {
         "additionalProperties": false,
         "properties": {
@@ -625,6 +862,74 @@
           }
         },
         "summary": "Post upload"
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "description": "Accepts a subset of OpenAI chat completion requests, sends the prompt to the running agent, waits for the agent to finish, and returns an OpenAI-shaped non-streaming response.",
+        "operationId": "openai-create-chat-completion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenAIChatCompletionRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAIChatCompletionResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create OpenAI-compatible chat completion"
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "description": "Returns an OpenAI-compatible model list containing the currently running AgentAPI agent.",
+        "operationId": "openai-list-models",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAIModelsResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List OpenAI-compatible models"
       }
     }
   }
